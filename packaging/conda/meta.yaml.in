@@ -10,7 +10,7 @@ source:
 
 build:
   number: 0
-  skip: True  # [win or py<30]
+  skip: true  # [win]
 
 requirements:
   build:
@@ -18,6 +18,8 @@ requirements:
     - make
     - {{ compiler('c') }}
     - {{ compiler('cxx') }}
+    - {{ stdlib("c") }}
+    - {{ mpi }}                              # [mpi == 'openmpi' and build_platform != target_platform]
   host:
     - {{ mpi }}
     - libblas
